@@ -26,15 +26,16 @@ In the assembly language, that is **mov** (for _"**mov**e"_), **1** for "the nex
 
 At the beginning of the game, the machine will load our program and initialize an _instruction pointer_ to the first and only instruction of our program.  
 
-[ TODO: image of program loaded in memory ]
+![Diagram of the program loaded in the machine](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_loaded.png?raw=true)
 
 Then, it will execute this instruction. So the next cell (the one to the right of the current cell) will take the value of the current cell.
 
-[ TODO: image of program after first tick ]
+![Diagram of the program after the first instruction has executed](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_written.png?raw=true)
 
 Then, the _execution pointer_ moves one cell to the right. Every time it has finished executing an instruction, an _execution unit_ moves one cell to the right. There are ways to make it "_jump_" somewhere else, but for now, let's just say it always goes one cell to the right.
 
-[TODO: image of program after IP moved]
+
+![Diagram of the program after the first tick](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_tick2.png?raw=true)
 
 At this point you may have guessed what happens next... The _execution pointer_ will execute the next instruction, which happens to be the same as the first one. It will copy it to the next cell and jump to that cell.  
 We just made a "crawler" program. It will keep moving to the right indefinitely!
