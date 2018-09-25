@@ -6,7 +6,7 @@ The basic principles only take a few minutes to learn, you can then apply them t
 Each match takes place in _the machine_. The machine is just a big memory and two _execution pointers_. Each square represents a memory _cell_. Each _cell_ contains an instruction; it can be read and overwritten any number of times.  
 Time move in increments called _ticks_. Each _tick_, the instruction located under an _execution pointer_ is executed.
 
-[TODO: Image which shows a simplified view of the machine with some instructions and execution units]
+![Diagram of the machine](https://github.com/turingwars/turingwars/blob/master/resources/guide/machine_diagram.png?raw=true)
 
 At the beginning of a match, two programs are loaded into the machine. The two instruction pointers are set to the first instruction of each program. The machine then executes the instructions under both instruction pointers until either player wins or time runs out.
 
