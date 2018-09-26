@@ -52,11 +52,79 @@ By default, all memory cells are populated with a special instruction called `no
 
 ## How to win
 
-TODO: explain the concept of mining. Hint at simple strategies to win. Show a miner program (introduces the "jump" instruction).
+The ultimate goal in TuringWars is to use the machine to mine cryptocurrencies for your own profit<sup>1</sup>. This is achieved by executing the `mine` instruction.
 
-## More examples
+<sup><sub><sup>1</sup> Well, "virtual" cryptocurrency. You aren't actually mining anything and you won't make millions in a day playing this game...</small></sub></sup>
 
-TODO: Explain common programs.
+### Example
+
+Consider this program:
+
+```asm
+mine %id
+jmp -1
+```
+
+The first instruction, `mine %id`, tells the machine to mine for you. `%id` is a special symbol which means "Whichever player number I currently am". In any given match, if you are _player 1_, it will be replaced by `1`. If you are _player 2_, it will be replaced by `2` when your program is loaded into the machine.
+
+The next instruction, `jmp -1` tells the _execution pointer_ to "jump" one cell to the left instead of going one cell to the right as it normally would.
+
+If this program gets loaded as "player 1", it will look like this:
+
+![Miner program before the first tick](https://github.com/turingwars/turingwars/blob/master/resources/guide/miner_1.png?raw=true)
+
+Then, after the first tick, player 1 scores one point, and the execution pointer moves to the next instruction.
+
+![Miner program after the first tick](https://github.com/turingwars/turingwars/blob/master/resources/guide/miner_2.png?raw=true)
+
+This time, the execution pointer moves one cell back (hence, `-1`), and everything is back to the initial state.
+
+![Miner program before the first tick](https://github.com/turingwars/turingwars/blob/master/resources/guide/miner_1.png?raw=true)
+
+As you can see, this program greedily mines for itself until the end of the game.
+
+## Strategic aside
+
+You may be wondering "Well, what could possibly beat a program that scores points as fast as possible"? And that is where the real fun of TuringWars begins. How about a program that floods the memory with his own mine instruction? The "miner" would sure score some points at the beginning of the game, but one of its instructions will eventually be overwritten by the other program and at that point the miner is guaranteed to lose.
+
+Let's see what such a "seeder" program looks like.
+
+```asm
+; "Seeder" program. Seeds the map with his own mining instruction,
+; hoping to coerce the opponent into mining for him
+add b(3) 4
+mov b(2) 2
+jmp -2
+mine %id
+```
+
+To understand this program, we need to dive a little deeper into the architecture of _the machine_.
+
+---
+
+As you may have noticed, instructions have the following form: `opcode [space] operand [space] sometimes a second operand`. In fact, all memory cells in the machine have the same structure: `operand, a-field, b-field`.
+- The operand indicates what happens when this cell is executed; _copy_, _jump_, etc... 
+- a-field and b-field are numerical values. Their meaning depends on the opcode. For *mov*e instructions, _a_ is the destination and _b_ is the source, for a jump, _a_ is the jump target and _b_ is unused. Note that even if _b_ is unused, it still holds a value.
+
+Fields can also be used as pointers. This allows an instruction to borrow the numeric value stored in another instruction.
+
+For instance, in the following code:
+
+```asm
+mov b(2) 2
+jmp -1
+mine %id
+```
+
+The `mov` instruction's source is just 2, which means we will copy the instruction that is two cells after the `mov` instruction: the `mine` instruction two lines below. The destination however is set to `b(2)`. This means "the value in the b-field of the instruction two cells after this one", ie. the b-field of the `mine` instruction (which is set to zero because the code doesn't explicitly set its value). Putting everything together: The `mov` instruction would overwrite itself with the `mine` instruction two lines below.
+
+---
+
+Enough theory, let's get back to the Seeder program. How does it work?
+
+Well it's pretty close to our last example. The `mine` instruction's b-field is used as a counter to keep track of the destination cell where we want to write stuff. The first instruction, `add`, adds `4` to that counter, then the `mov` instruction copies the `mine` instruction to the location pointed to by the counter. Then we jump back two instructions and start the same process all over again.
+This program effectively writes its own `mine` instruction every four cells in the memory! 
+
 
 ## On your own!
 
