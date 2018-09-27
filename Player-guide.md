@@ -34,10 +34,12 @@ Then, it will execute this instruction. So the next cell (the one to the right o
 
 Then, the _execution pointer_ moves one cell to the right. Every time it has finished executing an instruction, an _execution unit_ moves one cell to the right. There are ways to make it "_jump_" somewhere else, but for now, let's just say it always goes one cell to the right.
 
-
 ![Diagram of the program after the first tick](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_tick2.png?raw=true)
 
-At this point you may have guessed what happens next... The _execution pointer_ will execute the next instruction, which happens to be the same as the first one. It will copy it to the next cell and jump to that cell.  
+At this point you may have guessed what happens next... The _execution pointer_ will execute the next instruction, which happens to be the same as the first one. It will copy it to the next cell and jump to that cell.
+
+![Diagram of the program after the second tick](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_tick3.png?raw=true)
+  
 We just made a "crawler" program. It will keep moving to the right indefinitely!
 
 Below are some answers to some questions you may have at that point.
@@ -83,7 +85,7 @@ This time, the execution pointer moves one cell back (hence, `-1`), and everythi
 
 As you can see, this program greedily mines for itself until the end of the game.
 
-## Strategic aside
+### Strategic aside
 
 You may be wondering "Well, what could possibly beat a program that scores points as fast as possible"? And that is where the real fun of TuringWars begins. How about a program that floods the memory with his own mine instruction? The "miner" would sure score some points at the beginning of the game, but one of its instructions will eventually be overwritten by the other program and at that point the miner is guaranteed to lose.
 
@@ -100,7 +102,7 @@ mine %id
 
 To understand this program, we need to dive a little deeper into the architecture of _the machine_.
 
----
+## Complete picture
 
 As you may have noticed, instructions have the following form: `opcode [space] operand [space] sometimes a second operand`. In fact, all memory cells in the machine have the same structure: `operand, a-field, b-field`.
 - The operand indicates what happens when this cell is executed; _copy_, _jump_, etc... 
