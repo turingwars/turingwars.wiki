@@ -118,16 +118,34 @@ jmp -1
 mine %id
 ```
 
-The `mov` instruction's source is just 2, which means we will copy the instruction that is two cells after the `mov` instruction: the `mine` instruction two lines below. The destination however is set to `b(2)`. This means "the value in the b-field of the instruction two cells after this one", ie. the b-field of the `mine` instruction (which is set to zero because the code doesn't explicitly set its value). Putting everything together: The `mov` instruction would overwrite itself with the `mine` instruction two lines below.
+The `mov` instruction's source is just 2, which means we will copy the instruction that is two cells after the `mov` instruction: the `mine` instruction two lines below. The destination however is set to `b(2)`. This means "the value in the b-field of the instruction two cells after this one", ie. the b-field of the `mine` instruction (which is set to zero because the code doesn't explicitly set its value).
+
+![Reference field explained](https://github.com/turingwars/turingwars/blob/master/resources/guide/reference.png?raw=true)
+
+All in all, the `mov` instruction would overwrite itself with the `mine` instruction two lines below.
 
 ---
 
 Enough theory, let's get back to the Seeder program. How does it work?
 
-Well it's pretty close to our last example. The `mine` instruction's b-field is used as a counter to keep track of the destination cell where we want to write stuff. The first instruction, `add`, adds `4` to that counter, then the `mov` instruction copies the `mine` instruction to the location pointed to by the counter. Then we jump back two instructions and start the same process all over again.
+![Initial state of the seeder program](https://github.com/turingwars/turingwars/blob/master/resources/guide/seeder_0.png?raw=true)
+
+Well it's pretty close to our last example. The `mine` instruction's b-field is used as a counter to keep track of the destination cell where we want to write stuff. The first instruction adds `4` to that counter.
+
+![Seeder program after the first step](https://github.com/turingwars/turingwars/blob/master/resources/guide/seeder_1.png?raw=true)
+
+Then the `mov` instruction copies the `mine` instruction to the location pointed to by the counter. Because the counter equals 4, the instruction is placed 4 cells to the right of the execution pointer.
+
+![Seeder program after the second steps](https://github.com/turingwars/turingwars/blob/master/resources/guide/seeder_2.png?raw=true)
+
+Then we jump back two instructions and repeat the same steps all over again.
+
+![A few more execution steps](https://github.com/turingwars/turingwars/blob/master/resources/guide/seeder_3.png?raw=true)
+
 This program effectively writes its own `mine` instruction every four cells in the memory! 
 
 
 ## On your own!
 
-TODO: link to the [TODO cheatsheet (instruction reference and "the machine" diagram].
+Now that you know the basics of TuringWars, you can start creating your own programs to compete in TuringWars!  
+Make sure to keep the [cheatsheet](https://github.com/turingwars/turingwars/wiki/Cheatsheet) handy when you write programs. It contains a list of all instructions available as well as a digest of the information presented in this guide.
