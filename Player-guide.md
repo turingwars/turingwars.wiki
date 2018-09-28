@@ -1,14 +1,14 @@
 In TuringWars, you create programs that literally fight against each other (like in the Matrix, but even cooler)!
-The basic principles only take a few minutes to learn, you can then apply them to create the strategy of your choice!
+The basic principles only take a few minutes to learn, you can then apply them to create your own strategy!
 
 # Basics
 
-Each match takes place in _the machine_. The machine is just a big memory and two _execution pointers_. Each square represents a memory _cell_. Each _cell_ contains an instruction; it can be read and overwritten any number of times.  
-Time move in increments called _ticks_. Each _tick_, the instruction located under an _execution pointer_ is executed.
+Each match takes place in _the machine_. The machine is made of a big _memory_ and two _execution pointers_. The memory is an array of _cells_ which store individual _instructions_. Each _execution pointer_ points to an individual cell in the memory which will be executed next. _Cells_ can be read and overwritten any number of times.  
+Time move in increments called _ticks_. Each _tick_, the instruction located under an _execution pointer_ is executed and then the _execution pointers_ move to the next cell.
 
 ![Diagram of the machine](https://github.com/turingwars/turingwars/blob/master/resources/guide/machine_diagram.png?raw=true)
 
-At the beginning of a match, two programs are loaded into the machine. The two instruction pointers are set to the first instruction of each program. The machine then executes the instructions under both instruction pointers until either player wins or time runs out.
+At the beginning of a match, two programs are loaded into the machine. The two _execution pointers_ are set to the first instruction of each program. The machine then executes the programs using the _execution pointers_ until either player wins or time runs out.
 
 # A very simple program
 
@@ -19,20 +19,20 @@ This is the simplest program one can write:
 mov 1 0
 ```
 
-What the hell is this? This program contains a single instruction (which means it will occupy only one memory _cell_ when it is loaded into the machine). The instruction says: "copy the contents of the current cell into the next cell".  
-In the assembly language, that is **mov** (for _"**mov**e"_), **1** for "the next instruction" (the destination), and **0** for "the current instruction" (the one from which to copy).
+This program contains a single instruction (which means it will occupy only one memory _cell_ when it is loaded into the machine). The instruction says: "copy the contents of the current cell into the next cell".  
+In the assembly language, that is **mov** (for _"**mov**e"_), **1** for "into the next cell" (the destination), and **0** for "from the current cell" (the one from which to copy).
 
 ## Simple program in action
 
-At the beginning of the game, the machine will load our program and initialize an _instruction pointer_ to the first and only instruction of our program.  
+At the beginning of the game, the machine will load this program and initialize an _execution pointer_ to the first and only instruction of our program.  
 
 ![Diagram of the program loaded in the machine](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_loaded.png?raw=true)
 
-Then, it will execute this instruction. So the next cell (the one to the right of the current cell) will take the value of the current cell.
+Then, it will execute this instruction: the next cell (the one to the right of the current cell) takes the value of the current cell.
 
 ![Diagram of the program after the first instruction has executed](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_written.png?raw=true)
 
-Then, the _execution pointer_ moves one cell to the right. Every time it has finished executing an instruction, an _execution unit_ moves one cell to the right. There are ways to make it "_jump_" somewhere else, but for now, let's just say it always goes one cell to the right.
+Then, the _execution pointer_ moves one cell to the right. Every time it has finished executing an instruction, an _execution pointer_ moves one cell to the right. There are ways to make it "_jump_" somewhere else, but for now, let's just say it always goes one cell to the right.
 
 ![Diagram of the program after the first tick](https://github.com/turingwars/turingwars/blob/master/resources/guide/imp_tick2.png?raw=true)
 
