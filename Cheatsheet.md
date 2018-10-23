@@ -6,7 +6,7 @@
 
 ## Structure of a memory cell
 
-A memory cell is made of an `opcode`, and two fields: `a` and `b`. Even an empty cell has a value for each of these elements. For instance, a `nop` will be stored in memory as: `{opcode: NOP, a: 0, b: 0}`.
+A memory cell is made of an `opcode`, and two fields: `a` and `b`. All instructions have a value set for both fields. By default, empty cells are filled with the opcode `nop`, and immediate values of `0` for `a` and `b`.
 
 Each field contains a numeric value, the _field value_ and may contain a _reference flag_.  
 If it is set, the reference flag is either `a` or `b` and the field is said to be a _reference field_.  
@@ -130,7 +130,7 @@ Jumps by a number of cells defined by `offset` if `condition` evaluates to a val
 
 ## `nop`
 
-"No operation". Has no effect.
+"No operation". Has no effect. The execution pointer simply moves to the next instruction.
 
 ## `se A B`
 
