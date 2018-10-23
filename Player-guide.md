@@ -4,11 +4,13 @@ The basic principles only take a few minutes to learn, you can then apply them t
 # Basics
 
 Each match takes place in _the machine_. The machine is made of a big _memory_ and two _execution pointers_. The memory is an array of _cells_ which store individual _instructions_. Each _execution pointer_ points to an individual cell in the memory which will be executed next. _Cells_ can be read and overwritten any number of times.  
-Time move in increments called _ticks_. Each _tick_, the instruction located under an _execution pointer_ is executed and then the _execution pointers_ move to the next cell.
+Time move in increments called _ticks_. Each _tick_, the instruction located under an _execution pointer_ is executed and then the _execution pointers_ move to the next cell*.
+
+<sub><sup>*</sup>There are exceptions to this rule, as we will see in a moment.</sub>
 
 ![Diagram of the machine](https://github.com/turingwars/turingwars/blob/master/resources/guide/machine_diagram.png?raw=true)
 
-At the beginning of a match, two programs are loaded into the machine. The two _execution pointers_ are set to the first instruction of each program. The machine then executes the programs using the _execution pointers_ until either player wins or time runs out.
+At the beginning of a match, two programs are loaded into the machine. The two _execution pointers_ are set to the first instruction of each program. The machine then executes the programs until either player wins or time runs out.
 
 # A very simple program
 
@@ -19,7 +21,7 @@ This is the simplest program one can write:
 mov 1 0
 ```
 
-This program contains a single instruction (which means it will occupy only one memory _cell_ when it is loaded into the machine). The instruction says: "copy the contents of the current cell into the next cell".  
+This program contains a single instruction (which means it will occupy only one memory cell when it is loaded into the machine). The instruction says: "copy the contents of the current cell into the next cell".  
 In the assembly language, that is **mov** (for _"**mov**e"_), **1** for "into the next cell" (the destination), and **0** for "from the current cell" (the one from which to copy).
 
 ## Simple program in action
@@ -44,13 +46,14 @@ We just made a "crawler" program. It will keep moving to the right indefinitely!
 
 Below are some answers to some questions you may have at that point.
 
-### What happens when the _execution pointer_ reaches the far right of the machine?
-Then the next cell to the right simply is the left-most cell of the next line. And what happens when it gets to the bottom? Yes, it goes back to the top!  
-The machine is just one very long loop of memory cells organized like english text: from left to right and top to bottom.
+### What happens when the execution pointer reaches the far right of the machine?
+The memory is cyclic; It reads left to right and top to bottom like latin. When the execution pointer reaches the far right of the memory, it jumps back to the far left of the next line. After the last cell of the last line comes the first cell of the first line, thus completing the cycle!  
 
 ### What happens if the _execution pointer_ points to an empty cell?
-By default, all memory cells are populated with a special instruction called `nop`. This instruction does nothing at all. So the _execution pointer_ will just keep moving to the right and do nothing.
+By default, all memory cells are populated with a special instruction called `nop`. This instruction does nothing at all. So the execution pointer will just keep moving to the right and do nothing.
 
+### How can my program know where it is in the memory?
+It can't! There is no "beginning" or "end" of the memory. When an instruction is executed, 0 is the current cell, a positive number is a cell after the current one and a negative number is a cell before the current one.
 
 ## How to win
 
@@ -58,7 +61,7 @@ The ultimate goal in TuringWars is to use the machine to mine cryptocurrencies f
 
 <sup><sub><sup>1</sup> Well, "virtual" cryptocurrency. You aren't actually mining anything and you won't make millions in a day playing this game...</small></sub></sup>
 
-### Example
+### Example: _"The miner"_
 
 Consider this program:
 
@@ -85,11 +88,11 @@ This time, the execution pointer moves one cell back (hence, `-1`), and everythi
 
 As you can see, this program greedily mines for itself until the end of the game.
 
-### Strategic aside
+### Strategic note
 
 You may be wondering "Well, what could possibly beat a program that scores points as fast as possible"? And that is where the real fun of TuringWars begins. How about a program that floods the memory with his own mine instruction? The "miner" would sure score some points at the beginning of the game, but one of its instructions will eventually be overwritten by the other program and at that point the miner is guaranteed to lose.
 
-Let's see what such a "seeder" program looks like.
+This program is called _the seeder_. It bets on long-term strategy rather than brute force to win. The code below is one example of a seeder program. There are other ways to write it, but this is perhaps the simplest way.
 
 ```asm
 ; "Seeder" program. Seeds the map with his own mining instruction,
